@@ -20,6 +20,7 @@
             justify-content: center; 
             align-items: center; 
             height: 100dvh; 
+            width: 100vw;
             margin: 0; 
             background: var(--bg-dark); 
             font-family: 'Segoe UI', sans-serif; 
@@ -29,17 +30,16 @@
             user-select: none; 
         }
         
-        /* WIDER GAME CONTAINER FOR DESKTOP READABILITY */
+        /* FULL-SCREEN CONTAINER */
         .container { 
             position: relative; 
             display: flex; 
             flex-direction: column; 
             align-items: center; 
             justify-content: center; 
-            width: 100%; 
-            max-width: 680px; 
+            width: 100vw; 
             height: 100dvh; 
-            padding: 70px 12px 15px 12px; 
+            padding: 74px 20px 18px 20px; 
         }
         
         canvas { 
@@ -48,7 +48,8 @@
             border-radius: 16px; 
             box-shadow: 0 0 40px rgba(0,212,255,0.15); 
             width: 100%; 
-            max-height: calc(100dvh - 120px); 
+            max-width: 720px;
+            max-height: calc(100dvh - 135px); 
             height: 100%; 
             aspect-ratio: 600 / 580; 
             object-fit: contain; 
@@ -57,9 +58,9 @@
         
         .hud-header-tag { 
             position: absolute; 
-            top: 15px; 
-            left: 12px; 
-            right: 12px; 
+            top: 14px; 
+            left: 20px; 
+            right: 20px; 
             display: flex; 
             justify-content: space-between; 
             align-items: center; 
@@ -73,6 +74,7 @@
         
         .stats-bar { 
             width: 100%; 
+            max-width: 720px;
             display: flex; 
             justify-content: space-between; 
             margin-bottom: 8px; 
@@ -83,61 +85,117 @@
         .stat-red { color: var(--emergency-red); } 
         .stat-blue { color: var(--primary-blue); }
         
-        /* WIDER OVERLAY PANEL - PREVENTS VERTICAL SCROLLBARS */
+        /* FULL-SCREEN OVERLAY PANEL */
         #mainOverlay { 
             position: absolute; 
-            top: 85px; 
-            left: 12px; 
-            right: 12px; 
-            bottom: 30px; 
+            top: 74px; 
+            left: 20px; 
+            right: 20px; 
+            bottom: 18px; 
             background: rgba(10, 10, 10, 0.96); 
             border: 2px solid var(--primary-blue); 
             border-radius: 20px; 
             display: flex; 
             flex-direction: column; 
-            padding: 22px 28px; 
+            padding: clamp(16px, 2.5vw, 32px) clamp(18px, 3.5vw, 44px); 
             z-index: 100; 
             backdrop-filter: blur(8px); 
-            overflow: hidden; 
+            overflow-y: auto; 
+        }
+
+        /* Keep non-quiz screens comfortably centered on wide monitors */
+        #screenStart,
+        #screenDetails,
+        #screenBriefing,
+        #screenLoading,
+        #screenResult {
+            width: 100%;
+            max-width: 760px;
+            margin: 0 auto;
         }
         
         .story-header { 
-            font-size: 26px; 
+            font-size: clamp(22px, 2.5vw, 30px); 
             color: var(--emergency-red); 
             font-weight: 900; 
             text-align: center; 
-            margin-bottom: 15px; 
+            margin-bottom: 16px; 
             text-transform: uppercase; 
         }
         
         .story-text { 
-            font-size: 16px; 
+            font-size: clamp(16px, 1.5vw, 20px); 
             color: #eee; 
-            margin-bottom: 20px; 
+            margin-bottom: 22px; 
             line-height: 1.6; 
             text-align: center; 
             background: rgba(255,255,255,0.05); 
-            padding: 20px; 
+            padding: 24px 28px; 
             border-radius: 12px; 
             border-left: 4px solid var(--primary-blue); 
             min-height: 80px; 
         }
         
-        /* WIDE BUTTONS WITH FULL HORIZONTAL SPAN */
+        /* FULL-WIDTH QUIZ AREA */
+        #screenQuiz {
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+            overflow-y: auto;
+        }
+
+        #feedbackMsg { 
+            font-weight: bold; 
+            text-align: center; 
+            font-size: clamp(14px, 1.3vw, 17px); 
+            display: none; 
+            padding: 10px 14px; 
+            border-radius: 8px; 
+            flex-shrink: 0;
+        }
+        
+        .correct { color: var(--success-green); background: rgba(39, 174, 96, 0.15); border: 1px solid var(--success-green); }
+        .wrong { color: var(--emergency-red); background: rgba(255, 62, 62, 0.15); border: 1px solid var(--emergency-red); }
+        
+        #qText {
+            font-size: clamp(16px, 1.7vw, 24px);
+            font-weight: 600;
+            line-height: 1.5;
+            background: rgba(255, 255, 255, 0.04);
+            padding: clamp(16px, 2.2vw, 28px) clamp(18px, 2.8vw, 34px);
+            border-radius: 12px;
+            border: 1px solid #333;
+            border-left: 5px solid var(--primary-blue);
+            flex-shrink: 0;
+            word-break: break-word;
+        }
+        
+        /* 2-COLUMN GRID ON WIDE SCREENS FOR LESS VERTICAL DENSITY */
+        #optionsContainer {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            align-content: stretch;
+        }
+
         .option-btn { 
             background: #252525; 
             text-align: left; 
-            padding: 12px 18px; 
-            border-radius: 10px; 
-            font-size: 15px; 
+            padding: clamp(14px, 1.8vw, 22px) clamp(18px, 2.2vw, 28px); 
+            border-radius: 12px; 
+            font-size: clamp(14px, 1.35vw, 18px); 
             border: 1px solid #444; 
             width: 100%; 
+            height: 100%;
             color: white; 
             cursor: pointer; 
-            transition: background 0.2s, border-color 0.2s; 
-            line-height: 1.35; 
+            transition: background 0.2s, border-color 0.2s, transform 0.1s; 
+            line-height: 1.45; 
             word-break: break-word;
-            flex: 1; 
             display: flex;
             align-items: center;
         }
@@ -145,50 +203,14 @@
         .option-btn:hover { 
             background: #333; 
             border-color: var(--primary-blue);
+            transform: translateY(-1px);
         }
         
         .option-btn.disabled { 
             opacity: 0.5; 
             cursor: not-allowed; 
             background: #151515; 
-        }
-        
-        #feedbackMsg { 
-            font-weight: bold; 
-            text-align: center; 
-            margin-bottom: 8px; 
-            font-size: 15px; 
-            display: none; 
-            padding: 6px; 
-            border-radius: 6px; 
-            flex-shrink: 0;
-        }
-        
-        .correct { color: var(--success-green); background: rgba(39, 174, 96, 0.15); border: 1px solid var(--success-green); }
-        .wrong { color: var(--emergency-red); background: rgba(255, 62, 62, 0.15); border: 1px solid var(--emergency-red); }
-        
-        /* WIDE QUESTION TEXT AREA */
-        #qText {
-            font-size: 16px;
-            margin-bottom: 12px;
-            font-weight: 600;
-            line-height: 1.45;
-            background: rgba(255, 255, 255, 0.03);
-            padding: 14px 18px;
-            border-radius: 10px;
-            border: 1px solid #333;
-            flex-shrink: 0;
-            overflow: hidden;
-            word-break: break-word;
-        }
-        
-        #optionsContainer {
-            overflow: hidden; 
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            justify-content: space-between;
+            transform: none;
         }
 
         .form-group { margin-bottom: 16px; text-align: left; width: 100%; }
@@ -200,13 +222,13 @@
         .siren-light { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); width: 40px; height: 10px; border-radius: 5px; animation: flickerSiren 0.3s infinite alternate; }
         @keyframes flickerSiren { 0% { background: var(--emergency-red); box-shadow: 0 0 15px var(--emergency-red); } 100% { background: var(--primary-blue); box-shadow: 0 0 15px var(--primary-blue); } }
         
-        .progress-container { width: 100%; height: 12px; background: #222; border-radius: 10px; margin-top: 10px; border: 1px solid #333; overflow: hidden; flex-shrink: 0; }
+        .progress-container { width: 100%; max-width: 720px; height: 12px; background: #222; border-radius: 10px; margin-top: 10px; border: 1px solid #333; overflow: hidden; flex-shrink: 0; }
         #progressBar { width: 0%; height: 100%; background: linear-gradient(90deg, var(--primary-blue), #00ff88); transition: width 0.4s ease; }
         
-        .game-btn { padding: 14px 20px; border: none; border-radius: 10px; font-weight: bold; font-size: 15px; cursor: pointer; color: white; text-transform: uppercase; letter-spacing: 1px; }
+        .game-btn { padding: 15px 22px; border: none; border-radius: 10px; font-weight: bold; font-size: 16px; cursor: pointer; color: white; text-transform: uppercase; letter-spacing: 1px; }
         .btn-green { background: var(--success-green); width: 100%; margin-top: 8px; box-shadow: 0 4px 15px rgba(39, 174, 96, 0.3); }
         
-        .result-data-box { background: rgba(255,255,255,0.05); border: 1px solid #333; border-radius: 12px; padding: 20px; margin: 15px 0; width: 100%; }
+        .result-data-box { background: rgba(255,255,255,0.05); border: 1px solid #333; border-radius: 12px; padding: 24px; margin: 15px 0; width: 100%; }
         .spinner { border: 4px solid rgba(255,255,255,0.1); width: 50px; height: 50px; border-radius: 50%; border-left-color: var(--primary-blue); animation: spin 1s linear infinite; margin-bottom: 20px; }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
         #countdownValue { font-size: 48px; font-weight: bold; color: var(--primary-blue); margin-top: 10px; }
@@ -243,6 +265,17 @@
         .modal-icon { font-size: 42px; margin-bottom: 10px; }
         .modal-title { font-size: 22px; font-weight: bold; color: var(--primary-blue); margin-bottom: 8px; }
         .modal-body { font-size: 15px; color: #ddd; margin-bottom: 20px; line-height: 1.4; }
+
+        /* MOBILE FALLBACK: SINGLE COLUMN OPTIONS */
+        @media (max-width: 768px) {
+            .container { padding: 68px 10px 12px 10px; }
+            .hud-header-tag { left: 10px; right: 10px; padding: 10px 12px; font-size: 12px; }
+            #mainOverlay { top: 68px; left: 10px; right: 10px; bottom: 12px; border-radius: 14px; }
+            #optionsContainer {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -296,11 +329,11 @@
             <button id="storyBtn" class="game-btn btn-green" onclick="nextStory()">CONTINUE</button>
         </div>
         
-        <div id="screenQuiz" style="display: none; flex-direction: column; justify-content: space-between; height: 100%; overflow: hidden;">
+        <div id="screenQuiz">
             <div id="feedbackMsg"></div>
             <div id="qText"></div>
             <div id="optionsContainer"></div>
-            <button id="quizNextBtn" class="game-btn btn-green" style="display: none; margin-top: 8px; flex-shrink: 0;" onclick="advanceQuizSequence()">CONTINUE TO NEXT QUESTION</button>
+            <button id="quizNextBtn" class="game-btn btn-green" style="display: none; margin-top: 4px; flex-shrink: 0;" onclick="advanceQuizSequence()">CONTINUE TO NEXT QUESTION</button>
         </div>
         
         <div id="screenLoading" style="display: none; flex-direction: column; align-items: center; justify-content: center; height: 100%; text-align: center;">
@@ -589,7 +622,7 @@
         
         const q = currentQuestionSet[currentQuestionIndex];
         const qElem = document.getElementById('qText');
-        qElem.innerHTML = `<span style="color:var(--primary-blue)">SYSTEM SYNC...</span><br>Question ${currentQuestionIndex + 1} of ${currentQuestionSet.length}: ${q.q}`;
+        qElem.innerHTML = `<span style="color:var(--primary-blue); font-size: 0.78em; letter-spacing: 0.5px;">SYSTEM SYNC • QUESTION ${currentQuestionIndex + 1} OF ${currentQuestionSet.length}</span><br>${q.q}`;
         
         const container = document.getElementById('optionsContainer'); container.innerHTML = '';
         
